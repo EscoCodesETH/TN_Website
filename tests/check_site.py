@@ -15,13 +15,23 @@ class Page(HTMLParser):
         self.tags = []
         self.text = []
         self.ids = []
+        self.links = {}
+        self.current_link = None
         self.feed(path.read_text())
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append((tag, attrs))
         if 'id' in attrs: self.ids.append(attrs['id'])
+        if tag == 'a':
+            self.current_link = []
+            self.links[attrs.get('href')] = self.current_link
+    def handle_endtag(self, tag):
+        if tag == 'a':
+            self.current_link = None
     def handle_data(self, data):
         self.text.append(data)
+        if self.current_link is not None:
+            self.current_link.append(data)
     def all(self, tag):
         return [attrs for name, attrs in self.tags if name == tag]
     def content(self):
@@ -39,14 +49,19 @@ class SiteContract(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file(), f'missing required product page: {path}')
 
     def test_requested_product_copy_and_status(self):
-        self.assertTrue('Clarity across military pay, personnel and travel.' in Page(ROOT / 'index.html').content(), 'UP³ product headline missing')
-        self.assertTrue('UP³ is an Air Force pay, personnel and travel platform in development, combining rule-based entitlement evaluation with traceable regulatory citations and review workflows.' in Page(ROOT / 'index.html').content(), 'UP³ product description missing')
+        home = Page(ROOT / 'index.html').content()
+        self.assertIn('One platform for military personnel, pay, leave and travel.', home)
+        self.assertIn('UP³ connects personnel records, regulatory rules and financial workflows', home)
+        self.assertIn('Air Force Financial Management NCO', home)
+        self.assertIn('nearly a decade', home)
+        self.assertIn('software engineering', home)
         stars = ROOT / 'stars/index.html'
         self.assertTrue(stars.exists(), 'STARS page has not been implemented')
         self.assertIn('Travel and reimbursement within UP³.', Page(stars).content())
         for page in self.pages:
             self.assertIn('In development · Demo available', page.content())
-            self.assertIn('Built by True Numbers', page.content())
+            self.assertIn('Built by TrueNumbers LLC', page.content())
+            self.assertNotIn('True Numbers', page.content())
             self.assertRegex(page.content().lower(), r'synthetic')
 
     def test_up3_bes_marketplace_designation(self):
@@ -63,6 +78,21 @@ class SiteContract(unittest.TestCase):
                      'Marketplace selection does not constitute a contract award.'):
             with self.subTest(term=term):
                 self.assertIn(term, content)
+
+    def test_credentials_link_precedes_the_walkthrough(self):
+        home = Page(ROOT / 'index.html')
+        label = ' '.join(' '.join(home.links.get('#marketplace', [])).split())
+        for term in ('SBA-certified SDVOSB', 'Department of the Air Force BES Marketplace',
+                     'Selectable', '11260111'):
+            self.assertIn(term, label)
+        self.assertLess(home.content().index(label), home.content().index('How UP³ works'))
+        self.assertLess(home.ids.index('case-walkthrough'), home.ids.index('marketplace'))
+
+    def test_no_outreach_downloads(self):
+        for page in self.pages:
+            for link in page.all('a'):
+                self.assertNotIn('download', link)
+                self.assertNotRegex(urlparse(link.get('href', '')).path, r'(?i)\.(pdf|pptx?|docx?|zip)$')
 
     def test_demo_links_and_navigation(self):
         for page in self.pages:
@@ -99,14 +129,20 @@ class SiteContract(unittest.TestCase):
                     resolved = page.resolve(href)
                     self.assertTrue(resolved.is_file() or (resolved / 'index.html').is_file(), f'broken local link: {href}')
 
-    def test_product_illustrations_are_described(self):
+    def test_real_product_screens_are_labeled_and_can_be_enlarged(self):
+        captures = {
+            'index.html': {'finance-queue', 'member-les', 'finance-pay-record', 'stars-order'},
+            'stars/index.html': {'stars-travel', 'stars-order'},
+        }
         for page in self.pages:
-            visuals = [a for tag,a in page.tags if a.get('role') == 'img'] + page.all('img')
-            self.assertGreaterEqual(len(visuals), 1, 'product visual missing')
-            self.assertIsNotNone(re.search(r'(?i)illustrati(?:on|ve).*synthetic|synthetic.*illustrati(?:on|ve)', page.content()), 'illustrations must be labeled')
-            for visual in visuals:
-                self.assertGreaterEqual(len(visual.get('alt', visual.get('aria-label',''))), 20)
+            expected = captures[page.path.relative_to(ROOT).as_posix()]
+            self.assertEqual({Path(i['src']).stem for i in page.all('img')}, expected)
+            self.assertEqual(len(page.all('figcaption')), len(expected))
+            self.assertGreaterEqual(page.content().count('Development build · Synthetic data'), len(expected))
+            self.assertNotIn('Workflow illustration', page.content())
             for image in page.all('img'):
+                self.assertGreaterEqual(len(image.get('alt', '')), 30)
+                self.assertIn(image['src'], page.links)
                 self.assertGreater(int(image.get('width', '0')), 0)
                 self.assertGreater(int(image.get('height', '0')), 0)
                 self.assertTrue(page.resolve(image['src']).is_file())
@@ -141,7 +177,7 @@ class SiteContract(unittest.TestCase):
         self.assertRegex(content, r'(actual|external) payment')
         self.assertRegex(content, r'planned|in development')
 
-    def test_sidebar_labels_have_readable_contrast(self):
+    def test_credential_strip_has_readable_contrast(self):
         css = (ROOT / 'styles.css').read_text()
         def color(selector, property_name):
             rule = re.search(re.escape(selector) + r'\s*\{([^}]+)\}', css)
@@ -153,8 +189,8 @@ class SiteContract(unittest.TestCase):
             channels = [int(hex_color[i:i+2], 16)/255 for i in (1,3,5)]
             linear = [c/12.92 if c <= 0.04045 else ((c+0.055)/1.055)**2.4 for c in channels]
             return sum(c*w for c,w in zip(linear, (0.2126,0.7152,0.0722)))
-        background = luminance(color('.window-sidebar', 'background'))
-        for selector in ('.sidebar-label', '.sidebar-bottom span'):
+        background = luminance(color('.credentials', 'background'))
+        for selector in ('.credentials', '.credentials strong', '.credentials .details-link'):
             with self.subTest(selector=selector):
                 foreground = luminance(color(selector, 'color'))
                 ratio = (max(foreground,background)+0.05)/(min(foreground,background)+0.05)

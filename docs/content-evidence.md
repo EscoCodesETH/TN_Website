@@ -1,6 +1,6 @@
 # Product content evidence
 
-Inspected 6 October 2026. UP³ product evidence is pinned to `EscoCodesETH/UP3` commit `69e042210be7f16a62c5ab3fbcb24690fc176f79`. This was a bounded read of product code and assertions for the website; no UP³ implementation was dispatched and no product tests were run.
+Original product review on 6 October 2026. UP³ product evidence is pinned to `EscoCodesETH/UP3` commit `69e042210be7f16a62c5ab3fbcb24690fc176f79`. This was a bounded read of product code and assertions for the website; no UP³ implementation was dispatched and no product tests were run.
 
 ## Verified claim basis
 
@@ -17,11 +17,21 @@ Inspected 6 October 2026. UP³ product evidence is pinned to `EscoCodesETH/UP3` 
 | An allowance determination and voucher comparison are not payment | `DraftBreakdown.tsx` explicit payment boundary; `scripts/run-member-demo.mjs` demo boundary descriptions |
 | Illustrative housing citations are real retained references | `spec/data/shared/entitlements/bah.json`, authority entries for 37 U.S.C. §403 and FMR-7A Chapter 26, lines 22857–22860 |
 
-The synthetic housing example illustrates an unresolved-fact path. It is not a freshly calculated engine result, and its depiction does not assert entitlement eligibility or a payable amount. The STARS examples likewise illustrate workflow states without calculating allowances.
+The synthetic housing example illustrates an unresolved-fact path. It is not a freshly calculated engine result, and its depiction does not assert entitlement eligibility or a payable amount. The separate pay statement and finance record below the walkthrough show an eligible housing entry in a different synthetic case.
 
 ## Visual and demo provenance
 
-The user confirmed that screenshots are not available. The current product tree contains no committed raster or vector screenshots. Every constructed visual is labeled **Workflow illustration · Synthetic data**; accessible descriptions identify its synthetic nature. These visuals are not captures of the live product UI. Genuine screenshots remain a future asset replacement when verified captures are supplied or their capture is separately authorized.
+The 22 October 2026 UP³ outreach package documents these captures of the development demo at commit `78d39a06`. All names, identifiers, amounts and orders in the captures are synthetic. The site uses WebP versions at the original 2880 × 1800 resolution. No product content was redrawn. The screenshots show that build and do not establish live government use.
+
+| Website asset | Outreach capture | What the screen shows |
+| --- | --- | --- |
+| `finance-queue.webp` | `fm-work.png` | Finance assignments and which cases await member or technician action |
+| `member-les.webp` | `member-les.png` | Member LES with pay line explanations and $1,872 in housing allowance |
+| `finance-pay-record.webp` | `fm-record-pcs.png` | Same member and amount, eligibility and citation to 37 U.S.C. § 403(a) |
+| `stars-travel.webp` | `member-travel.png` | Issued order, pending member action and voucher history |
+| `stars-order.webp` | `member-order.png` | PCS travel days, leave information and report date |
+
+The member leave screen in the same package (`member-leave.png`) shows a leave balance and request workflow. The TrueNumbers LLC capability statement and UP³ Capability Read-Ahead identify James Escobar as the founder, a former Air Force Financial Management NCO with nearly a decade in financial management and a software engineering background.
 
 No public demo URL was supplied or verified. A local-only product launcher is not a visitor-facing demo link. Demo buttons therefore use the requested mailto fallback.
 
@@ -29,7 +39,7 @@ No public demo URL was supplied or verified. A local-only product launcher is no
 
 The Department of the Air Force, Business and Enterprise Systems Directorate, notified TrueNumbers LLC on 23 December 2026 that the UP³ white paper was Selectable for entry into the BES Marketplace. The AFLCMC/GB memorandum identifies Commercial Solutions Opening FA8771-26-S-C001, Call 0001 and control number 11260111. Its five focus areas are 3.1 Software Development, 3.2 Super Intelligence & Machine Learning (SI/ML), 3.7 Emerging Technology & Research and Development Prototyping, 3.12 Data Management and 3.15 Compliance.
 
-TrueNumbers supplied the SBA-certified SDVOSB designation. It applies to the business. The Marketplace designation applies to the UP³ white paper and does not constitute a contract award. The signed memorandum is not a public site asset.
+TrueNumbers LLC supplied the SBA-certified SDVOSB designation. It applies to the business. The Marketplace designation applies to the UP³ white paper and does not constitute a contract award. The signed memorandum is not a public site asset.
 
 ## Claim boundaries
 
