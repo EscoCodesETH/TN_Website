@@ -49,6 +49,21 @@ class SiteContract(unittest.TestCase):
             self.assertIn('Built by True Numbers', page.content())
             self.assertRegex(page.content().lower(), r'synthetic')
 
+    def test_up3_bes_marketplace_designation(self):
+        home = Page(ROOT / 'index.html')
+        self.assertIn('#marketplace', [a.get('href') for a in home.all('a')])
+        self.assertIn('marketplace', home.ids)
+        content = home.content()
+        for term in ('Government Acquisition Pathways', 'TrueNumbers LLC · SBA-certified SDVOSB',
+                     'Department of the Air Force BES Marketplace', 'UP³ white paper Selectable',
+                     'Commercial Solutions Opening FA8771-26-S-C001, Call 0001',
+                     'Marketplace Control Number 11260111', '5 Selectable Focus Areas',
+                     'Software Development', 'SI/ML', 'R&D Prototyping', 'Data Management', 'Compliance',
+                     'Government requirement owners and acquisition professionals may reference',
+                     'Marketplace selection does not constitute a contract award.'):
+            with self.subTest(term=term):
+                self.assertIn(term, content)
+
     def test_demo_links_and_navigation(self):
         for page in self.pages:
             self.assertEqual(len(page.all('nav')), 1)

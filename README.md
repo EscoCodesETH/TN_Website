@@ -26,7 +26,7 @@ Both products are in development. No public demo URL was supplied or verified, s
 
 The interface visuals are **synthetic workflow illustrations, not actual product screenshots**. They are labeled beside each visual and in its accessible description. Replace them with verified captures when available; retain concise captions and synthetic data. New image assets should have descriptive alternative text, explicit dimensions, and lazy loading below the fold. The checks enforce a 250 kB per-image and 600 kB per-page media budget.
 
-[Content evidence](docs/content-evidence.md) records the source basis and limitations. The site makes no pilot, government relationship, external integration, accreditation or production-deployment claim. Travel authorization, voucher filing, Finance comparison and payment remain distinct.
+[Content evidence](docs/content-evidence.md) records the source basis and limitations. The [UP³ Marketplace section](index.html#marketplace) describes the Selectable designation and explains that it does not constitute a contract award. The site makes no pilot, endorsement, external integration, accreditation or production-deployment claim. Travel authorization, voucher filing, Finance comparison and payment remain distinct.
 
 ## Files
 

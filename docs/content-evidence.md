@@ -25,8 +25,14 @@ The user confirmed that screenshots are not available. The current product tree 
 
 No public demo URL was supplied or verified. A local-only product launcher is not a visitor-facing demo link. Demo buttons therefore use the requested mailto fallback.
 
+## Government acquisition pathways
+
+The Department of the Air Force, Business and Enterprise Systems Directorate, notified TrueNumbers LLC on 23 December 2026 that the UP³ white paper was Selectable for entry into the BES Marketplace. The AFLCMC/GB memorandum identifies Commercial Solutions Opening FA8771-26-S-C001, Call 0001 and control number 11260111. Its five focus areas are 3.1 Software Development, 3.2 Super Intelligence & Machine Learning (SI/ML), 3.7 Emerging Technology & Research and Development Prototyping, 3.12 Data Management and 3.15 Compliance.
+
+TrueNumbers supplied the SBA-certified SDVOSB designation. It applies to the business. The Marketplace designation applies to the UP³ white paper and does not constitute a contract award. The signed memorandum is not a public site asset.
+
 ## Claim boundaries
 
-The product README describes local synthetic development, without production deployment, external-system integration, authority to pay/post or an accredited security posture. The site presents the products as in development and invites a demonstration. It omits operational pilots, government relationships, partner logos, AI and blockchain claims. No future integration or planned deployment is described as implemented.
+The product README describes local synthetic development, without production deployment, external-system integration, authority to pay/post or an accredited security posture. The site presents the products as in development and invites a demonstration. It omits operational pilots, government endorsements, partner logos, AI and blockchain claims. No future integration or planned deployment is described as implemented.
 
 UP³ is described by its supplied function: Air Force pay, personnel and travel. Product documents use inconsistent long-form expansions of the brand, so this site does not select one. STARS is treated as the named travel service; no unverified acronym expansion is invented. LES, BAH, PCS, TDY and JTR are explained when introduced.

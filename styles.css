@@ -43,6 +43,10 @@ main:focus { outline: none; }
 .hero-description { max-width: 580px; margin-top: 25px; font-size: 1.075rem; line-height: 1.7; }
 .development-status { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted); margin-top: 23px; }
 .development-status > span { width: 6px; height: 6px; background: var(--blue); border-radius: 50%; flex: 0 0 auto; }
+.platform-status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; margin-top: 23px; }
+.platform-status .development-status { margin-top: 0; }
+.platform-status a { color: var(--blue-dark); font-size: 0.82rem; font-weight: 600; }
+.platform-status a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hero-actions { display: flex; align-items: center; gap: 25px; flex-wrap: wrap; margin-top: 28px; }
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 26px; padding: 13px 22px; border: 1px solid transparent; border-radius: 5px; font-size: 0.9rem; font-weight: 600; min-height: 48px; }
 .button-primary { background: var(--blue); color: #fff; }
@@ -154,6 +158,19 @@ figcaption { font-size: 0.82rem; color: var(--muted); line-height: 1.65; margin-
 .preview-flow li:first-child { border-top: 1px solid #cddbf0; }
 .preview-flow strong { display: block; font-size: 1.1rem; font-weight: 550; line-height: 1.5; }
 .preview-flow li div > span { display: block; color: var(--muted); font-size: 0.85rem; }
+.marketplace { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px 8%; border-bottom: 1px solid var(--line); }
+.marketplace h2 { font-size: clamp(2rem, 3.35vw, 2.75rem); text-wrap: balance; }
+.marketplace h2 span { display: block; }
+.marketplace-vendor { color: var(--ink); font-weight: 600; margin: 22px 0 12px; }
+.marketplace strong { color: var(--ink); }
+.marketplace-details { margin: 0; padding-left: 12%; border-left: 1px solid var(--line); }
+.marketplace-details dt { font-size: 0.93rem; font-weight: 600; }
+.marketplace-details dd { margin: 8px 0 0; }
+.marketplace-details .control-number { color: var(--blue); font-size: 2.25rem; font-weight: 600; line-height: 1.1; margin-bottom: 25px; }
+.marketplace-details ul { padding-left: 1.1em; margin: 0; line-height: 1.85; }
+.marketplace-details li::marker { color: var(--blue); }
+.marketplace-note { grid-column: 1 / -1; font-size: 0.92rem; border-top: 1px solid var(--line); padding-top: 24px; }
+.marketplace-note strong { display: block; margin-top: 4px; }
 .demo-section { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
 .demo-section h2 { font-size: clamp(2rem, 3.3vw, 2.8rem); }
 .demo-section p:not(.eyebrow) { margin-top: 20px; max-width: 540px; font-size: 0.95rem; }
@@ -258,6 +275,8 @@ figcaption { font-size: 0.82rem; color: var(--muted); line-height: 1.65; margin-
   .strip-label { flex: 0 0 100%; }
   .capabilities { grid-template-columns: 1fr; gap: 44px; }
   .section { padding-block: 70px; }
+  .marketplace { grid-template-columns: 1fr; gap: 28px; }
+  .marketplace-details { border-left: 0; border-top: 1px solid var(--line); padding: 24px 0 0; }
   .section-intro > p:last-child { max-width: 520px; }
   .section-heading { grid-template-columns: 1fr; gap: 23px; margin-bottom: 38px; }
   .section-heading > p { max-width: 570px; }
