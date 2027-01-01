@@ -163,6 +163,7 @@ figcaption { font-size: 0.82rem; color: var(--muted); line-height: 1.65; margin-
 .marketplace h2 span { display: block; }
 .marketplace-vendor { color: var(--ink); font-weight: 600; margin: 22px 0 12px; }
 .marketplace strong { color: var(--ink); }
+.marketplace .solicitation { display: inline-block; }
 .marketplace-details { margin: 0; padding-left: 12%; border-left: 1px solid var(--line); }
 .marketplace-details dt { font-size: 0.93rem; font-weight: 600; }
 .marketplace-details dd { margin: 8px 0 0; }
